@@ -630,7 +630,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
     
     <div class="notice">
       <h4>📌 Bacheca notizie Linea 12</h4>
-      <span>Servizio circolare<br>29/4/1 : Istituzione linea 12 circolare per nuovo quartiere Shinichi Kudo<br>20/5/1: modifica percorso, effettua fermata anche a Stazione Shinichi Kudo e Akai della metro B: da Agasa, via Yamato, via Black, via Furuya, via Yokomizo, via Starling indi normale percorso</span>
+      <span>Servizio circolare<br>29/4/1 : Istituzione linea 12 circolare per nuovo quartiere Shinichi Kudo<br>20/5/1: modifica percorso, effettua fermata anche a Stazione Shinichi Kudo e Akai della metro B: da Agasa, via Yamato, via Black, via Furuya, via Yokomizo, via Starling indi normale percorso<br>19/10/1: riallineamento tempi di percorrenza e rimodulazione frequenza oraria.</span>
     </div>
   </div>
 </div>
@@ -1271,34 +1271,34 @@ function setLine1DayType(type) {
 /* ================= LINEA 12 ================= */
 const line12StopsData = [
   { name: "Agasa", offset: 0 },
-  { name: "Yamato/Sato", offset: 1 },
-  { name: "Yamato/Vineyard", offset: 4 },
-  { name: "Black/Stz. Shinichi Kudo (B)", offset: 6 },
-  { name: "Furuya (MB)", offset: 11 },
-  { name: "Yokomizo", offset: 15 },
-  { name: "Starling", offset: 21 },
-  { name: "Megure/Kisaki", offset: 25 },
-  { name: "Kudo", offset: 28 },
-  { name: "Suzuki/Araide", offset: 31 },
-  { name: "Tsuburaya", offset: 34 },
-  { name: "Kojima/Tsuburaya", offset: 38 },
-  { name: "Haibara", offset: 43 },
-  { name: "Mori/Edogawa", offset: 48 },
-  { name: "Edogawa", offset: 51 },
-  { name: "Mori/Edogawa", offset: 54 },
-  { name: "Haibara", offset: 58 },
-  { name: "Kojima/Tsuburaya", offset: 61 },
-  { name: "Tsuburaya", offset: 65 },
-  { name: "Suzuki/Araide", offset: 68 },
-  { name: "Kudo", offset: 71 },
-  { name: "Megure/Kisaki", offset: 73 },
-  { name: "Starling", offset: 75 },
-  { name: "Agasa", offset: 78 }
+  { name: "Yamato/Sato", offset: 2 },
+  { name: "Yamato/Vineyard", offset: 7 },
+  { name: "Black/Stz. Shinichi Kudo (B)", offset: 11 },
+  { name: "Furuya (MB)", offset: 15 },
+  { name: "Yokomizo", offset: 20 },
+  { name: "Starling", offset: 29 },
+  { name: "Megure/Kisaki", offset: 34 },
+  { name: "Kudo", offset: 38 },
+  { name: "Suzuki/Araide", offset: 41 },
+  { name: "Tsuburaya", offset: 46 },
+  { name: "Kojima/Tsuburaya", offset: 50 },
+  { name: "Haibara", offset: 56 },
+  { name: "Mori/Edogawa", offset: 61 },
+  { name: "Edogawa", offset: 64 },
+  { name: "Mori/Edogawa", offset: 67 },
+  { name: "Haibara", offset: 72 },
+  { name: "Kojima/Tsuburaya", offset: 76 },
+  { name: "Tsuburaya", offset: 80 },
+  { name: "Suzuki/Araide", offset: 84 },
+  { name: "Kudo", offset: 87 },
+  { name: "Megure/Kisaki", offset: 91 },
+  { name: "Starling", offset: 95 },
+  { name: "Agasa", offset: 101 }
 ];
 
 const line12Orari = {
-  feriale: ["06:00", "07:30", "09:00", "10:30", "12:00", "13:40", "15:20", "17:00", "18:30", "20:00", "21:30", "23:00"],
-  festivo: ["05:00", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00", "23:00"]
+  feriale: ["05:00", "07:30", "10:00", "12:30", "15:00", "17:30", "20:00", "22:20"],
+  festivo: ["05:00", "07:30", "10:00", "12:30", "15:00", "17:30", "20:00", "22:20"]
 };
 
 let line12DayType = "feriale";
