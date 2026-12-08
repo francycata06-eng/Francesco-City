@@ -326,7 +326,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 <section id="line2" class="hidden">
 <button class="back" onclick="showHome()">← Tutte le linee</button>
 <div class="card">
-<div class="route"><div><h2 style="margin:0">Linea 2</h2><div id="line2-subtitle">Edgeworth ➔ Bassino</div></div><div id="line2-badge" class="badge bus">2</div></div>
+<div class="route"><div><h2 style="margin:0">Linea 2</h2><div id="line2-subtitle">Mimì Cirillo ➔ Bassino</div></div><div id="line2-badge" class="badge bus">2</div></div>
 
 <div class="line-content">
   <div>
@@ -341,16 +341,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
       <button id="btn-sabato-2" class="switch-btn" onclick="setLine2DayType('sabato')">🔵 Sabato</button>
       <button id="btn-festivo-2" class="switch-btn" onclick="setLine2DayType('festivo')">☀️ Festivi</button>
     </div>
-    <div class="switch-container" style="display:flex; gap:6px; margin-top:8px;">
-      <button id="btn-tipo-ordinaria" class="switch-btn active" onclick="setLine2RouteType('ordinaria')">Normale</button>
-      <button id="btn-tipo-scolastica" class="switch-btn" onclick="setLine2RouteType('scolastica')">🎒 Scolastica</button>
-    </div>
     <h3 style="margin:0 0 10px">Partenze dal capolinea</h3>
     <div id="line2-departures" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
     
     <div class="notice">
       <h4>📌 Bacheca notizie Linea 2</h4>
-      <span>10/1/1 : Istituzione linea<br>30/1/1 : Prolungamento linea da Loveri a Stz. Vallecalma<br>16/5/1 : Spostamento capolinea da Stz. Vallecalma a Edgeworth e attivazione deviazione scolastica con scuola "Di Biagio"</span>
+      <span>10/1/1 : Istituzione linea<br>30/1/1 : Prolungamento linea da Loveri a Stz. Vallecalma<br>16/5/1 : Spostamento capolinea da Stz. Vallecalma a Edgeworth e attivazione deviazione scolastica con scuola "Di Biagio"<br>26/10/1 : Linea 2 prolungata da Edgeworth a Mimì Cirillo, transita per via Fey invece che per via Takamaki, via Justice. Disattivazione scolastica (attivata linea 3S).</span>
     </div>
   </div>
 </div>
@@ -371,16 +367,21 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
     <tbody id="line3-stops"></tbody></table>
   </div>
   <div>
-    <div class="switch-container">
-      <button id="btn-line3-feriale" class="switch-btn active" onclick="setLine3Type('feriale')">📅 Feriale (Lun-Sab)</button>
+    <div class="switch-container" style="display:flex; gap:6px;">
+      <button id="btn-line3-feriale" class="switch-btn active" onclick="setLine3Type('feriale')">📅 Lun-Ven</button>
+      <button id="btn-line3-sabato" class="switch-btn" onclick="setLine3Type('sabato')">🔵 Sabato</button>
       <button id="btn-line3-festivo" class="switch-btn" onclick="setLine3Type('festivo')">☀️ Festivi</button>
+    </div>
+    <div class="switch-container" style="display:flex; gap:6px; margin-top:8px;">
+      <button id="btn-line3-tipo-ordinaria" class="switch-btn active" onclick="setLine3RouteType('ordinaria')">Normale</button>
+      <button id="btn-line3-tipo-scolastica" class="switch-btn" onclick="setLine3RouteType('scolastica')">🎒 Scolastica</button>
     </div>
     <h3 style="margin:0 0 10px">Partenze dal capolinea</h3>
     <div id="line3-departures" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
     
     <div class="notice">
       <h4>📌 Bacheca notizie Linea 3</h4>
-      <span id="line3-notice-text">15/1/1 : Istituzione linea.<br>1/2/1 : Prolungamento linea da Loveri a Stz. Di Biagio Ovest.</span>
+      <span id="line3-notice-text">15/1/1 : Istituzione linea.<br>1/2/1 : Prolungamento linea da Loveri a Stz. Di Biagio Ovest.<br>26/10/1: modifica percorso linea 3F che devia per via Takemi, via Takamaki. Attivazione linea scolastica 3S (Ex 2S) e modifica orari partenze.</span>
     </div>
   </div>
 </div>
@@ -2347,50 +2348,21 @@ function setLine19RouteType(type) {
 
 /* ================= LINEA 2 ================= */
 const line2DataAndata = [
-  { name: "Edgeworth", offset: 0 },
-  { name: "Justice/Takamaki (H)", offset: 3 },
-  { name: "Kitagawa/Niijima", offset: 5 },
-  { name: "Sakamoto", offset: 8 },
-  { name: "Takemi/Gumshoe", offset: 11 },
-  { name: "Wright", offset: 15 },
-  { name: "Catapano/Prati Fioriti", offset: 20 },
-  { name: "Grasso", offset: 24 },
-  { name: "Bulgarelli", offset: 28 },
-  { name: "Novelli/Corbo", offset: 31 },
-  { name: "Corbo/Crifò", offset: 35 },
-  { name: "Pucello", offset: 40 },
-  { name: "Colonna", offset: 44 },
-  { name: "Ingianna/Colonna", offset: 47 },
-  { name: "Ingianna", offset: 52 },
-  { name: "Bassino", offset: 55 }
-];
-
-const line2DataScolastica = [
-  { name: "Edgeworth", offset: 0 },
-  { name: "Justice/Takamaki (H)", offset: 2 },
-  { name: "Kitagawa/Niijima", offset: 6 },
-  { name: "Sakamoto", offset: 8 },
-  { name: "Takemi/Gumshoe", offset: 11 },
-  { name: "Catapano/Pagano", offset: 15 },
-  { name: "Catapano/Prati Fioriti", offset: 20 },
-  { name: "De Lellis/Novelli", offset: 24 },
-  { name: "Novelli/Vicentini", offset: 26 },
-  { name: "Novelli/Corbo", offset: 28 },
-  { name: "Novelli/Trapani", offset: 29 },
-  { name: "Cirillo", offset: 32 },
-  { name: "Pellegrino/Di Biagio", offset: 34 },
-  { name: "Di Biagio/Russo", offset: 37 },
-  { name: "Russo/Baroncelli", offset: 41 },
-  { name: "Pellegrino/Di Biagio", offset: 46 },
-  { name: "Cirillo", offset: 48 },
-  { name: "Novelli/Trapani", offset: 50 },
-  { name: "Novelli/Corbo", offset: 51 },
-  { name: "Novelli/Vicentini", offset: 53 },
-  { name: "De Lellis/Novelli", offset: 56 },
-  { name: "Catapano/Prati Fioriti", offset: 59 },
-  { name: "Wright", offset: 62 },
-  { name: "Fey/Gumshoe", offset: 65 },
-  { name: "Edgeworth", offset: 68 }
+  { name: "Mimì Cirillo", offset: 0 },
+  { name: "Cirillo/Bosco di Messigno", offset: 5 },
+  { name: "Cirillo/Edgeworth", offset: 9 },
+  { name: "Fey/Gumshoe", offset: 14 },
+  { name: "Wright", offset: 19 },
+  { name: "Catapano/Salomone", offset: 23 },
+  { name: "Grasso", offset: 28 },
+  { name: "Bulgarelli", offset: 33 },
+  { name: "Novelli/Corbo", offset: 36 },
+  { name: "Corbo/Crifò", offset: 41 },
+  { name: "Pucello", offset: 47 },
+  { name: "Colonna", offset: 52 },
+  { name: "Ingianna/Colonna", offset: 55 },
+  { name: "Ingianna", offset: 61 },
+  { name: "Bassino", offset: 65 }
 ];
 
 const line2DataRitorno = [];
@@ -2411,36 +2383,25 @@ for (let i = 0; i < reversedRaw2.length; i++) {
 
 const line2Orari = {
   andata: {
-    feriale: ["05:45", "09:10", "11:30", "15:40", "18:00", "20:30", "22:30"],
-    sabato: ["05:45", "07:40", "09:40", "11:30", "13:40", "15:40", "18:00", "20:30", "22:30"],
-    festivo: ["06:00", "08:40", "11:20", "14:00", "17:00", "20:00", "22:40"]
+    feriale: ["06:00", "08:30", "11:30", "14:30", "17:30", "20:30", "23:00"],
+    sabato: ["06:00", "08:30", "11:30", "14:30", "17:30", "20:30", "23:00"],
+    festivo: ["06:00", "10:00", "14:00", "18:30", "23:00"]
   },
   ritorno: {
-    feriale: ["06:40", "10:20", "12:40", "16:50", "19:15", "21:30", "23:30"],
-    sabato: ["06:40", "08:40", "10:35", "12:40", "14:40", "16:50", "19:15", "21:30", "23:30"],
-    festivo: ["07:20", "10:00", "12:40", "15:30", "18:30", "21:20", "00:00"]
-  },
-  scolastica: {
-    feriale: ["07:40", "14:00"],
-    sabato: [],
-    festivo: []
+    feriale: ["07:10", "10:00", "13:00", "16:00", "19:00", "21:45", "00:10"],
+    sabato: ["07:10", "10:00", "13:00", "16:00", "19:00", "21:45", "00:10"],
+    festivo: ["08:00", "12:00", "16:00", "21:00", "00:10"]
   }
 };
 
 let line2Direction = "andata";
 let line2DayType = "feriale";
-let line2RouteType = "ordinaria";
 
 function renderLine2Departures() {
   const depContainer = document.getElementById("line2-departures");
   depContainer.innerHTML = "";
   
-  let currentDepartures = [];
-  if (line2RouteType === "scolastica") {
-    currentDepartures = line2Orari.scolastica[line2DayType] || [];
-  } else {
-    currentDepartures = line2Orari[line2Direction][line2DayType];
-  }
+  const currentDepartures = line2Orari[line2Direction][line2DayType];
   
   currentDepartures.forEach(time => {
     const btn = document.createElement("div");
@@ -2452,19 +2413,11 @@ function renderLine2Departures() {
 
   if (currentDepartures.length > 0) {
     loadTrip2(currentDepartures[0]);
-  } else {
-    document.getElementById("line2-selected-title").innerText = "Nessuna corsa prevista";
-    document.getElementById("line2-stops").innerHTML = `<tr><td colspan="2" style="text-align:center; color:#68736d;">Servizio non attivo in questo giorno</td></tr>`;
   }
 }
 
 function loadTrip2(startTime) {
-  let currentData;
-  if (line2RouteType === "scolastica") {
-    currentData = line2DataScolastica;
-  } else {
-    currentData = line2Direction === "andata" ? line2DataAndata : line2DataRitorno;
-  }
+  const currentData = line2Direction === "andata" ? line2DataAndata : line2DataRitorno;
 
   document.getElementById("line2-selected-title").innerText = `Corsa in partenza alle ${startTime}`;
   document.getElementById("line2-stops").innerHTML = currentData.map(s => 
@@ -2477,9 +2430,8 @@ function loadTrip2(startTime) {
 }
 
 function toggleLine2Direction() {
-  if (line2RouteType === "scolastica") return;
   line2Direction = (line2Direction === "andata") ? "ritorno" : "andata";
-  document.getElementById("line2-subtitle").innerText = line2Direction === "andata" ? "Edgeworth ➔ Bassino" : "Bassino ➔ Edgeworth";
+  document.getElementById("line2-subtitle").innerText = line2Direction === "andata" ? "Mimì Cirillo ➔ Bassino" : "Bassino ➔ Mimì Cirillo";
   renderLine2Departures();
 }
 
@@ -2488,31 +2440,6 @@ function setLine2DayType(type) {
   document.getElementById("btn-feriale-2").classList.toggle("active", type === 'feriale');
   document.getElementById("btn-sabato-2").classList.toggle("active", type === 'sabato');
   document.getElementById("btn-festivo-2").classList.toggle("active", type === 'festivo');
-  renderLine2Departures();
-}
-
-function setLine2RouteType(type) {
-  line2RouteType = type;
-  document.getElementById("btn-tipo-ordinaria").classList.toggle("active", type === 'ordinaria');
-  document.getElementById("btn-tipo-scolastica").classList.toggle("active", type === 'scolastica');
-  
-  const dirBtn = document.getElementById("line2-dir-btn");
-  const badge = document.getElementById("line2-badge");
-
-  if (type === "scolastica") {
-    dirBtn.style.display = "none";
-    document.getElementById("line2-subtitle").innerText = "Edgeworth ➔ Edgeworth (Scolastica)";
-    badge.innerText = "2S";
-    badge.style.backgroundColor = "#ffff00";
-    badge.style.color = "white";
-  } else {
-    dirBtn.style.display = "block";
-    document.getElementById("line2-subtitle").innerText = line2Direction === "andata" ? "Edgeworth ➔ Bassino" : "Bassino ➔ Edgeworth";
-    badge.innerText = "2";
-    badge.style.backgroundColor = "#16834a";
-    badge.style.color = "white";
-  }
-  
   renderLine2Departures();
 }
 
@@ -2549,10 +2476,17 @@ for (let i = 0; i < reversedRaw3.length; i++) {
 }
 
 const line3Orari = {
-  andata: ["06:00", "08:00", "10:20", "12:20", "14:30", "16:40", "18:55", "21:05", "22:55"],
-  ritorno: ["07:00", "09:05", "11:15", "13:25", "15:35", "17:45", "20:05", "22:00", "23:45"]
+  andata: {
+    feriale: ["05:00", "08:50", "12:10", "17:40", "20:00", "22:30"],
+    sabato: ["05:00", "08:50", "12:10", "14:40", "17:40", "20:00", "22:30"]
+  },
+  ritorno: {
+    feriale: ["06:10", "10:20", "13:20", "16:30", "18:50", "21:10", "23:40"],
+    sabato: ["06:10", "10:20", "13:20", "16:10", "18:50", "21:10", "23:40"]
+  }
 };
 
+// Festiva 3F: dal 26/10/1 prosegue oltre Catapano/Salomone via Catapano/Pagano, Takemi, Takamaki fino a Edgeworth
 const line3FestivaDataAndata = [
   { name: "Stz. Di Biagio Ovest", offset: 0 },
   { name: "Mele", offset: 3 },
@@ -2563,10 +2497,12 @@ const line3FestivaDataAndata = [
   { name: "Carrubba/Zummo", offset: 19 },
   { name: "Loveri", offset: 23 },
   { name: "Parca", offset: 27 },
-  { name: "Catapano/Prati Fioriti", offset: 32 },
-  { name: "Wright", offset: 37 },
-  { name: "Fey/Gumshoe", offset: 41 },
-  { name: "Edgeworth", offset: 45 }
+  { name: "Catapano/Salomone", offset: 32 },
+  { name: "Catapano/Pagano", offset: 36 },
+  { name: "Takemi/Gumshoe", offset: 40 },
+  { name: "Takamaki/Kitagawa", offset: 44 },
+  { name: "Justice/Takamaki (H)", offset: 48 },
+  { name: "Edgeworth", offset: 54 }
 ];
 
 const line3FestivaDataRitorno = [];
@@ -2586,18 +2522,66 @@ for (let i = 0; i < reversedRaw3F.length; i++) {
 }
 
 const line3FestivaOrari = {
-  andata: ["06:00", "07:30", "09:10", "10:50", "12:30", "14:10", "15:45", "17:15", "18:50", "20:30", "22:45"],
-  ritorno: ["06:45", "08:20", "10:00", "11:40", "13:20", "15:00", "16:30", "18:00", "19:40", "21:45", "23:40"]
+  andata: ["06:00", "07:50", "10:10", "12:30", "14:00", "16:00", "18:00", "20:20", "22:50"],
+  ritorno: ["06:55", "09:00", "11:20", "13:40", "15:00", "17:00", "19:00", "21:40", "23:50"]
 };
 
-let line3Mode = "feriale"; 
+// Scolastica 3S (ex 2S): non piu' circolare, capolinea a Stz. Di Biagio Ovest
+const line3SDataAndata = [
+  { name: "Edgeworth", offset: 0 },
+  { name: "Justice/Takamaki (H)", offset: 2 },
+  { name: "Kitagawa/Niijima", offset: 6 },
+  { name: "Sakamoto", offset: 8 },
+  { name: "Takemi/Gumshoe", offset: 11 },
+  { name: "Catapano/Pagano", offset: 15 },
+  { name: "Catapano/Salomone", offset: 20 },
+  { name: "De Lellis/Novelli", offset: 24 },
+  { name: "Novelli/Vicentini", offset: 26 },
+  { name: "Novelli/Corbo", offset: 28 },
+  { name: "Novelli/Trapani", offset: 29 },
+  { name: "Cirillo", offset: 32 },
+  { name: "Pellegrino/Di Biagio", offset: 34 },
+  { name: "Di Biagio/Russo", offset: 37 },
+  { name: "Mele", offset: 41 },
+  { name: "Stz. Di Biagio Ovest", offset: 44 }
+];
+
+const line3SDataRitorno = [
+  { name: "Stz. Di Biagio Ovest", offset: 0 },
+  { name: "Mele", offset: 3 },
+  { name: "Pellegrino/Di Biagio", offset: 8 },
+  { name: "Cirillo", offset: 10 },
+  { name: "Novelli/Trapani", offset: 12 },
+  { name: "Novelli/Corbo", offset: 13 },
+  { name: "Novelli/Vicentini", offset: 15 },
+  { name: "De Lellis/Novelli", offset: 18 },
+  { name: "Catapano/Salomone", offset: 21 },
+  { name: "Wright", offset: 24 },
+  { name: "Fey/Gumshoe", offset: 27 },
+  { name: "Edgeworth", offset: 30 }
+];
+
+// Per la 3S "andata" parte da Edgeworth, "ritorno" parte da Stz. Di Biagio Ovest
+const line3SOrari = {
+  andata: { feriale: ["07:40"], sabato: [], festivo: [] },
+  ritorno: { feriale: ["14:40"], sabato: [], festivo: [] }
+};
+
+let line3Mode = "feriale";      // feriale | sabato | festivo
+let line3RouteType = "ordinaria"; // ordinaria | scolastica
 let line3Direction = "andata";
+
+function line3CurrentDepartures() {
+  if (line3RouteType === "scolastica") return line3SOrari[line3Direction][line3Mode] || [];
+  if (line3Mode === "festivo") return line3FestivaOrari[line3Direction];
+  return line3Orari[line3Direction][line3Mode];
+}
 
 function renderLine3Departures() {
   const depContainer = document.getElementById("line3-departures");
   depContainer.innerHTML = "";
   
-  const currentDepartures = line3Mode === "feriale" ? line3Orari[line3Direction] : line3FestivaOrari[line3Direction];
+  const currentDepartures = line3CurrentDepartures();
   
   currentDepartures.forEach(time => {
     const btn = document.createElement("div");
@@ -2609,15 +2593,20 @@ function renderLine3Departures() {
 
   if (currentDepartures.length > 0) {
     loadTrip3(currentDepartures[0]);
+  } else {
+    document.getElementById("line3-selected-title").innerText = "Nessuna corsa prevista";
+    document.getElementById("line3-stops").innerHTML = `<tr><td colspan="2" style="text-align:center; color:#68736d;">Servizio non attivo in questo giorno</td></tr>`;
   }
 }
 
 function loadTrip3(startTime) {
   let currentData;
-  if (line3Mode === "feriale") {
-    currentData = line3Direction === "andata" ? line3DataAndata : line3DataRitorno;
-  } else {
+  if (line3RouteType === "scolastica") {
+    currentData = line3Direction === "andata" ? line3SDataAndata : line3SDataRitorno;
+  } else if (line3Mode === "festivo") {
     currentData = line3Direction === "andata" ? line3FestivaDataAndata : line3FestivaDataRitorno;
+  } else {
+    currentData = line3Direction === "andata" ? line3DataAndata : line3DataRitorno;
   }
 
   document.getElementById("line3-selected-title").innerText = `Corsa in partenza alle ${startTime}`;
@@ -2636,15 +2625,22 @@ function toggleLine3Direction() {
   renderLine3Departures();
 }
 
-function setLine3Type(type) {
-  line3Mode = type;
-  document.getElementById("btn-line3-feriale").classList.toggle("active", type === 'feriale');
-  document.getElementById("btn-line3-festivo").classList.toggle("active", type === 'festivo');
-  
+function updateLine3Header() {
+  document.getElementById("btn-line3-feriale").classList.toggle("active", line3Mode === 'feriale');
+  document.getElementById("btn-line3-sabato").classList.toggle("active", line3Mode === 'sabato');
+  document.getElementById("btn-line3-festivo").classList.toggle("active", line3Mode === 'festivo');
+  document.getElementById("btn-line3-tipo-ordinaria").classList.toggle("active", line3RouteType === 'ordinaria');
+  document.getElementById("btn-line3-tipo-scolastica").classList.toggle("active", line3RouteType === 'scolastica');
+
   const badge = document.getElementById("line3-badge");
   const titleText = document.getElementById("line3-title-text");
 
-  if (type === 'festivo') {
+  if (line3RouteType === 'scolastica') {
+    badge.innerText = "3S";
+    badge.style.backgroundColor = "#ffff00";
+    badge.style.color = "#ffffff";
+    titleText.innerText = "Linea 3 Scolastica";
+  } else if (line3Mode === 'festivo') {
     badge.innerText = "3F";
     badge.style.backgroundColor = "#00ffff";
     badge.style.color = "#ffffff";
@@ -2655,17 +2651,34 @@ function setLine3Type(type) {
     badge.style.color = "#ffffff";
     titleText.innerText = "Linea 3";
   }
-
   updateLine3Subtitles();
+}
+
+function setLine3Type(type) {
+  line3Mode = type;
+  updateLine3Header();
+  renderLine3Departures();
+}
+
+function setLine3RouteType(type) {
+  line3RouteType = type;
+  updateLine3Header();
   renderLine3Departures();
 }
 
 function updateLine3Subtitles() {
-  if (line3Mode === "feriale") {
-    document.getElementById("line3-subtitle").innerText = line3Direction === "andata" ? "Stz. Di Biagio Ovest ➔ Edogawa" : "Edogawa ➔ Stz. Di Biagio Ovest";
+  let andata, ritorno;
+  if (line3RouteType === "scolastica") {
+    andata = "Edgeworth ➔ Stz. Di Biagio Ovest";
+    ritorno = "Stz. Di Biagio Ovest ➔ Edgeworth";
+  } else if (line3Mode === "festivo") {
+    andata = "Stz. Di Biagio Ovest ➔ Edgeworth";
+    ritorno = "Edgeworth ➔ Stz. Di Biagio Ovest";
   } else {
-    document.getElementById("line3-subtitle").innerText = line3Direction === "andata" ? "Stz. Di Biagio Ovest ➔ Edgeworth" : "Edgeworth ➔ Stz. Di Biagio Ovest";
+    andata = "Stz. Di Biagio Ovest ➔ Edogawa";
+    ritorno = "Edogawa ➔ Stz. Di Biagio Ovest";
   }
+  document.getElementById("line3-subtitle").innerText = line3Direction === "andata" ? andata : ritorno;
 }
 
 /* ================= LINEA 4 ================= */
@@ -2824,8 +2837,8 @@ function setLine5DayType(type) {
 const line6DataAndata = [
   { name: "Loveri", offset: 0 },
   { name: "Parca", offset: 7 },
-  { name: "Catapano/Prati Fioriti", offset: 14 },
-  { name: "Catapano/Salomone", offset: 17 },
+  { name: "Catapano/Salomone", offset: 14 },
+  { name: "Catapano/Pagano", offset: 17 },
   { name: "Vallecalma", offset: 24 },
   { name: "Palmer/Vallecalma", offset: 28 },
   { name: "Ronga/Gambino", offset: 33 },
@@ -3593,7 +3606,7 @@ const line9NDataAndata = [
   { name: "Satonaka/Amagi", offset: 41 },
   { name: "Satonaka/Takemi", offset: 44 },
   { name: "Wright", offset: 48 },
-  { name: "Catapano/Prati Fioriti", offset: 52 },
+  { name: "Catapano/Salomone", offset: 52 },
   { name: "Parca", offset: 56 },
   { name: "Loveri", offset: 61 }
 ];
@@ -3832,7 +3845,7 @@ for(let i=1; i<=23; i++){
     b.className = "line bus suppressed";
     b.innerHTML = `Linea 1<span>Soppressa</span>`;
   } else if (i === 2) {
-    b.innerHTML = `Linea 2<span>Edgeworth ⇄ Bassino</span>`;
+    b.innerHTML = `Linea 2<span>Mimì Cirillo ⇄ Bassino</span>`;
   } else if (i === 3) {
     b.innerHTML = `Linea 3<span>Stz. Di Biagio Ovest ⇄ Edogawa</span>`;
   } else if (i === 4) {
@@ -4178,15 +4191,16 @@ function makeStops(names, offsets) {
 // eredita gli orari feriali (coerente con le etichette "Feriale (Lun-Sab)" del sito).
 const ALL_ROUTES = [
   // Linea 2
-  { line: "2", label: "Linea 2", dir: "Edgeworth ➔ Bassino", type: "bus", stops: line2DataAndata, sched: { feriale: line2Orari.andata.feriale, sabato: line2Orari.andata.sabato, festivo: line2Orari.andata.festivo } },
-  { line: "2", label: "Linea 2", dir: "Bassino ➔ Edgeworth", type: "bus", stops: line2DataRitorno, sched: { feriale: line2Orari.ritorno.feriale, sabato: line2Orari.ritorno.sabato, festivo: line2Orari.ritorno.festivo } },
-  { line: "2S", label: "Linea 2 (Scolastica)", dir: "Circolare Edgeworth", type: "bus", stops: line2DataScolastica, sched: { feriale: line2Orari.scolastica.feriale, sabato: line2Orari.scolastica.sabato, festivo: line2Orari.scolastica.festivo } },
+  { line: "2", label: "Linea 2", dir: "Mimì Cirillo ➔ Bassino", type: "bus", stops: line2DataAndata, sched: { feriale: line2Orari.andata.feriale, sabato: line2Orari.andata.sabato, festivo: line2Orari.andata.festivo } },
+  { line: "2", label: "Linea 2", dir: "Bassino ➔ Mimì Cirillo", type: "bus", stops: line2DataRitorno, sched: { feriale: line2Orari.ritorno.feriale, sabato: line2Orari.ritorno.sabato, festivo: line2Orari.ritorno.festivo } },
 
   // Linea 3 (feriale/sabato) + 3F (festiva, percorso diverso)
-  { line: "3", label: "Linea 3", dir: "Stz. Di Biagio Ovest ➔ Edogawa", type: "bus", stops: line3DataAndata, sched: { feriale: line3Orari.andata, sabato: line3Orari.andata, festivo: [] } },
-  { line: "3", label: "Linea 3", dir: "Edogawa ➔ Stz. Di Biagio Ovest", type: "bus", stops: line3DataRitorno, sched: { feriale: line3Orari.ritorno, sabato: line3Orari.ritorno, festivo: [] } },
+  { line: "3", label: "Linea 3", dir: "Stz. Di Biagio Ovest ➔ Edogawa", type: "bus", stops: line3DataAndata, sched: { feriale: line3Orari.andata.feriale, sabato: line3Orari.andata.sabato, festivo: [] } },
+  { line: "3", label: "Linea 3", dir: "Edogawa ➔ Stz. Di Biagio Ovest", type: "bus", stops: line3DataRitorno, sched: { feriale: line3Orari.ritorno.feriale, sabato: line3Orari.ritorno.sabato, festivo: [] } },
   { line: "3F", label: "Linea 3 Festiva", dir: "Stz. Di Biagio Ovest ➔ Edgeworth", type: "bus", stops: line3FestivaDataAndata, sched: { feriale: [], sabato: [], festivo: line3FestivaOrari.andata } },
   { line: "3F", label: "Linea 3 Festiva", dir: "Edgeworth ➔ Stz. Di Biagio Ovest", type: "bus", stops: line3FestivaDataRitorno, sched: { feriale: [], sabato: [], festivo: line3FestivaOrari.ritorno } },
+  { line: "3S", label: "Linea 3 (Scolastica)", dir: "Edgeworth ➔ Stz. Di Biagio Ovest", type: "bus", stops: line3SDataAndata, sched: { feriale: line3SOrari.andata.feriale, sabato: line3SOrari.andata.sabato, festivo: line3SOrari.andata.festivo } },
+  { line: "3S", label: "Linea 3 (Scolastica)", dir: "Stz. Di Biagio Ovest ➔ Edgeworth", type: "bus", stops: line3SDataRitorno, sched: { feriale: line3SOrari.ritorno.feriale, sabato: line3SOrari.ritorno.sabato, festivo: line3SOrari.ritorno.festivo } },
 
   // Linea 4 (circolare)
   { line: "4", label: "Linea 4", dir: "Circolare Stz. Di Biagio Ovest", type: "bus", stops: line4StopsData, sched: { feriale: line4Orari.feriale, sabato: line4Orari.feriale, festivo: line4Orari.festivo } },
@@ -4299,7 +4313,7 @@ function routeDest(dir) {
 // Colori delle linee (2S giallo, 3F/5F azzurro: testo scuro per restare leggibile)
 function lineColors(line, type) {
   const SHADOW = "0 0 3px rgba(0,0,0,.55), 0 1px 1px rgba(0,0,0,.35)"; // aiuta il bianco su giallo/azzurro
-  if (line === "2S" || line === "19S") return { bg: "#ffff00", fg: "#ffffff", ts: SHADOW };
+  if (line === "2S" || line === "3S" || line === "19S") return { bg: "#ffff00", fg: "#ffffff", ts: SHADOW };
   if (line === "3F" || line === "5F") return { bg: "#00ffff", fg: "#ffffff", ts: SHADOW };
   if (type === "night") return { bg: "#351c75", fg: "#ffffff", ts: "none" };
   if (type === "tram") return { bg: "#ff4c00", fg: "#ffffff", ts: "none" };
