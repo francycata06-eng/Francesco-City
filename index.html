@@ -20,6 +20,13 @@ h2{margin:18px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap
 .line.bus.active{border-left:6px solid #16834a}
 .badge.bus{background:#16834a;color:white;border-radius:12px;padding:8px 12px;font-weight:800;transition:all 0.3s ease}
 
+/* Linee Speciali (Viola #9900ff, h24) */
+.line.special.active{border-left:6px solid #9900ff}
+.badge.special{background:#9900ff;color:white;border-radius:12px;padding:8px 12px;font-weight:800;transition:all 0.3s ease}
+#line6 .time-btn.selected-bus, #line10 .time-btn.selected-bus, #line15 .time-btn.selected-bus, #line18 .time-btn.selected-bus { background:#9900ff; color:white; }
+#line6 .switch-btn.active, #line10 .switch-btn.active, #line15 .switch-btn.active, #line18 .switch-btn.active { background:#9900ff; color:white; }
+#line6 [id$="selected-title"], #line10 [id$="selected-title"], #line15 [id$="selected-title"], #line18 [id$="selected-title"] { color:#9900ff !important; }
+
 /* Linee Notturne (Bianche con bordo #351c75) */
 .line.night{background:white;color:#18201c}
 .line.night.active{border-left:6px solid #351c75}
@@ -450,7 +457,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 <section id="line6" class="hidden">
 <button class="back" onclick="showHome()">← Tutte le linee</button>
 <div class="card">
-<div class="route"><div><h2 style="margin:0">Linea 6</h2><div id="line6-subtitle">Loveri ➔ P.za Longo</div></div><div class="badge bus">6</div></div>
+<div class="route"><div><h2 style="margin:0">Linea 6</h2><div id="line6-subtitle">Loveri ➔ P.za Longo</div></div><div class="badge special">6</div></div>
 
 <div class="line-content">
   <div>
@@ -553,7 +560,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 <section id="line10" class="hidden">
 <button class="back" onclick="showHome()">← Tutte le linee</button>
 <div class="card">
-<div class="route"><div><h2 style="margin:0">Linea 10</h2><div id="line10-subtitle">P.za Nocera ➔ Ple. Scott</div></div><div class="badge bus">10</div></div>
+<div class="route"><div><h2 style="margin:0">Linea 10</h2><div id="line10-subtitle">P.za Nocera ➔ Ple. Scott</div></div><div class="badge special">10</div></div>
 
 <div class="line-content">
   <div>
@@ -767,7 +774,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 <section id="line15" class="hidden">
 <button class="back" onclick="showHome()">← Tutte le linee</button>
 <div class="card">
-<div class="route"><div><h2 style="margin:0">Linea 15</h2><div id="line15-subtitle">Mimì Cirillo ➔ D'Ambrosio</div></div><div class="badge bus">15</div></div>
+<div class="route"><div><h2 style="margin:0">Linea 15</h2><div id="line15-subtitle">Mimì Cirillo ➔ D'Ambrosio</div></div><div class="badge special">15</div></div>
 
 <div class="line-content">
   <div>
@@ -947,7 +954,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 <section id="line18" class="hidden">
 <button class="back" onclick="showHome()">← Tutte le linee</button>
 <div class="card">
-<div class="route"><div><h2 style="margin:0">Linea 18</h2><div>Circolare Cala di Bratton</div></div><div class="badge bus">18</div></div>
+<div class="route"><div><h2 style="margin:0">Linea 18</h2><div>Circolare Cala di Bratton</div></div><div class="badge special">18</div></div>
 
 <div class="line-content">
   <div>
@@ -3845,7 +3852,7 @@ const busContainer = document.getElementById("bus-lines");
 for(let i=1; i<=23; i++){
   const b = document.createElement("button");
   const isActive = (i >= 1 && i <= 8 || i === 10 || i === 11 || i === 12 || i === 13 || i === 14 || i === 15 || i === 16 || i === 17 || i === 18 || i === 19 || i === 20 || i === 21 || i === 22 || i === 23);
-  b.className = "line bus" + (isActive ? " active" : "");
+  b.className = ([6, 10, 15, 18].includes(i) ? "line special" : "line bus") + (isActive ? " active" : "");
   
   if (i === 9) {
     b.className = "line bus suppressed";
@@ -4324,6 +4331,7 @@ function lineColors(line, type) {
   const SHADOW = "0 0 3px rgba(0,0,0,.55), 0 1px 1px rgba(0,0,0,.35)"; // aiuta il bianco su giallo/azzurro
   if (line === "2S" || line === "3S" || line === "19S") return { bg: "#ffff00", fg: "#ffffff", ts: SHADOW };
   if (line === "3F" || line === "5F") return { bg: "#00ffff", fg: "#ffffff", ts: SHADOW };
+  if (["6", "10", "15", "18"].includes(line)) return { bg: "#9900ff", fg: "#ffffff", ts: "none" };
   if (type === "night") return { bg: "#351c75", fg: "#ffffff", ts: "none" };
   if (type === "tram") return { bg: "#ff4c00", fg: "#ffffff", ts: "none" };
   return { bg: "#16834a", fg: "#ffffff", ts: "none" };
