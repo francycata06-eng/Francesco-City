@@ -583,7 +583,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 <section id="line11" class="hidden">
 <button class="back" onclick="showHome()">← Tutte le linee</button>
 <div class="card">
-<div class="route"><div><h2 style="margin:0">Linea 11</h2><div id="line11-subtitle">Caporali ➔ Matsubara</div></div><div class="badge bus">11</div></div>
+<div class="route"><div><h2 style="margin:0">Linea 11</h2><div id="line11-subtitle">Caporali ➔ Di Capri</div></div><div class="badge bus">11</div></div>
 
 <div class="line-content">
   <div>
@@ -602,7 +602,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
     
     <div class="notice">
       <h4>📌 Bacheca notizie Linea 11</h4>
-      <span>5/4/1 : Attivazione linea 11 tra via Caporali e via Matsubara</span>
+      <span>5/4/1 : Attivazione linea 11 tra via Caporali e via Matsubara<br>7/11/1 : linea 11 prolungata da Matsubara su via cosomati, via altobelli, via pinnella -> p.za Peppino Di Capri ove effettua capolinea; rimodulate frequenze.</span>
     </div>
   </div>
 </div>
@@ -3191,14 +3191,23 @@ const line11DataAndata = [
   { name: "Paletta", offset: 6 },
   { name: "Ronga/Gambino", offset: 9 },
   { name: "De Santis/Università Belpoggio - Facoltà di S.ze Matematiche", offset: 12 },
-  { name: "Ruggiero", offset: 16 },
+  { name: "Ruggiero/Parco di Uomo Tigre", offset: 16 },
   { name: "Variano/Trillo", offset: 18 },
   { name: "Lupi", offset: 21 },
   { name: "Serio/Varriale", offset: 26 },
   { name: "Serio (H)", offset: 29 },
   { name: "Lenci/Daniele", offset: 33 },
-  { name: "Daniele/Bennato", offset: 35 },
-  { name: "Matsubara", offset: 38 }
+  { name: "Daniele/Parco di UFO Robot", offset: 35 },
+  { name: "Matsubara", offset: 38 },
+  { name: "Bennato", offset: 41 },
+  { name: "Cosomati/Fia", offset: 44 },
+  { name: "Campagna/Cosomati", offset: 48 },
+  { name: "Altobelli/Campagna", offset: 55 },
+  { name: "Altobelli/Pinna", offset: 60 },
+  { name: "Pinnella/Altobelli", offset: 63 },
+  { name: "Pinnella/Faiella", offset: 66 },
+  { name: "Faiella", offset: 70 },
+  { name: "Di Capri", offset: 74 }
 ];
 
 const line11DataRitorno = [];
@@ -3219,12 +3228,12 @@ for (let i = 0; i < reversedRaw11.length; i++) {
 
 const line11Orari = {
   feriale: {
-    andata: ["06:00", "07:20", "09:00", "10:40", "12:20", "14:00", "15:40", "17:30", "19:30", "21:10", "22:40", "00:00"],
-    ritorno: ["06:40", "08:10", "09:50", "11:30", "13:10", "14:50", "16:30", "18:30", "20:20", "22:00", "23:20"]
+    andata: ["06:00", "07:45", "09:30", "11:15", "13:00", "14:45", "16:30", "18:15", "20:00", "21:45"],
+    ritorno: ["06:00", "07:45", "09:30", "11:15", "13:00", "14:45", "16:30", "18:15", "20:00", "22:00", "23:45"]
   },
   festivo: {
-    andata: ["06:00", "07:40", "09:30", "11:30", "13:30", "15:30", "17:30", "19:30", "21:30", "23:10"],
-    ritorno: ["06:50", "08:30", "10:30", "12:30", "14:30", "16:30", "18:30", "20:30", "22:30", "23:50"]
+    andata: ["06:00", "09:30", "13:00", "16:30", "20:15"],
+    ritorno: ["07:45", "11:15", "14:45", "18:15", "22:00"]
   }
 };
 
@@ -3263,7 +3272,7 @@ function loadTrip11(startTime) {
 
 function toggleLine11Direction() {
   line11Direction = (line11Direction === "andata") ? "ritorno" : "andata";
-  document.getElementById("line11-subtitle").innerText = line11Direction === "andata" ? "Caporali ➔ Matsubara" : "Matsubara ➔ Caporali";
+  document.getElementById("line11-subtitle").innerText = line11Direction === "andata" ? "Caporali ➔ Di Capri" : "Di Capri ➔ Caporali";
   renderLine11Departures();
 }
 
@@ -3861,7 +3870,7 @@ for(let i=1; i<=23; i++){
   } else if (i === 10) {
     b.innerHTML = `Linea 10<span>P.za Nocera ⇄ Ple. Scott</span>`;
   } else if (i === 11) {
-    b.innerHTML = `Linea 11<span>Caporali ⇄ Matsubara</span>`;
+    b.innerHTML = `Linea 11<span>Caporali ⇄ Di Capri</span>`;
   } else if (i === 12) {
     b.innerHTML = `Linea 12<span>Circolare Agasa</span>`;
   } else if (i === 13) {
@@ -4225,8 +4234,8 @@ const ALL_ROUTES = [
   { line: "10", label: "Linea 10", dir: "Ple. Scott ➔ P.za Nocera", type: "bus", stops: line10DataRitorno, sched: { feriale: line10Orari.feriale.ritorno, sabato: line10Orari.feriale.ritorno, festivo: line10Orari.festivo.ritorno } },
 
   // Linea 11
-  { line: "11", label: "Linea 11", dir: "Caporali ➔ Matsubara", type: "bus", stops: line11DataAndata, sched: { feriale: line11Orari.feriale.andata, sabato: line11Orari.feriale.andata, festivo: line11Orari.festivo.andata } },
-  { line: "11", label: "Linea 11", dir: "Matsubara ➔ Caporali", type: "bus", stops: line11DataRitorno, sched: { feriale: line11Orari.feriale.ritorno, sabato: line11Orari.feriale.ritorno, festivo: line11Orari.festivo.ritorno } },
+  { line: "11", label: "Linea 11", dir: "Caporali ➔ Di Capri", type: "bus", stops: line11DataAndata, sched: { feriale: line11Orari.feriale.andata, sabato: line11Orari.feriale.andata, festivo: line11Orari.festivo.andata } },
+  { line: "11", label: "Linea 11", dir: "Di Capri ➔ Caporali", type: "bus", stops: line11DataRitorno, sched: { feriale: line11Orari.feriale.ritorno, sabato: line11Orari.feriale.ritorno, festivo: line11Orari.festivo.ritorno } },
 
   // Linea 12 (circolare)
   { line: "12", label: "Linea 12", dir: "Circolare Agasa", type: "bus", stops: line12StopsData, sched: { feriale: line12Orari.feriale, sabato: line12Orari.feriale, festivo: line12Orari.festivo } },
